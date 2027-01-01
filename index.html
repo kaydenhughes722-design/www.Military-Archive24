@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Military Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e130f;--surface:#191f1a;--text:#fff;--accent:#99bb9f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Stardos Stencil',serif;line-height:1.6}
+a{color:var(--accent)}
+header,footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5%}
+header strong{font-size:1.4rem}
+nav{display:flex;flex-wrap:wrap;gap:18px}
+nav a{color:var(--text);text-decoration:none}
+nav a.on{color:var(--accent)}
+section{padding:64px 5%;max-width:1440px;margin:auto}
+.band{background:var(--surface);max-width:none}
+h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.1;margin:.2em 0}
+h2{font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.15}
+.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin:0}
+.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;background-size:cover;background-position:53% 53%;margin:0 auto}
+.btn,.filters button{font:inherit;display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);text-decoration:none;cursor:pointer}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:center;margin-bottom:48px}
+.row img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px}
+.grid img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--surface)}
+.page{display:none}.page.on{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filters span{width:100%;color:var(--accent);text-transform:uppercase}
+.filters button{background:transparent;color:var(--text)}
+.filters button.on{background:var(--accent);color:var(--bg)}
+details{border-bottom:1px solid #ffffff44}
+summary{cursor:pointer;padding:16px 0}
+.vehicle>summary small{display:block;color:var(--accent)}
+.vehicle>summary b{font-size:1.4rem}
+.detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;padding-bottom:24px}
+.photo{display:flex;align-items:center;justify-content:center;background:var(--surface);min-height:220px;padding:12px;text-align:center;color:var(--accent)}
+.photo img{max-width:100%;max-height:420px}
+.more summary{color:var(--accent);text-decoration:underline}
+.card{background:var(--surface);padding:20px;border-radius:8px;border:1px solid #ffffff22}
+</style>
+</head>
+<body>
+<header>
+  <strong>Military Archive</strong>
+  <nav><a href="#home">Home</a><a href="#types">Vehicle Types</a><a href="#niches">Niches</a></nav>
+</header>
+
+<main>
+<div class="page" id="home">
+  <section class="hero" data-bg="8d8b01bb53fadb6a54eb5aab1c25315b">
+    <p class="eyebrow">Field reference</p>
+    <h1>Military vehicles, sorted by type and use</h1>
+    <a class="btn" href="#types">Vehicle Types</a>
+  </section>
+  <section>
+    <p class="eyebrow">Welcome to the archive</p>
+    <h2>Find it by type and use</h2>
+    <p>Welcome to Military Archive A website featuring over 30 iconic and niche military vehicles</p>
+  </section>
+  <section class="band">
+    <h2>Vehicle categories</h2>
+    <p><a href="#types">Browse all types</a></p>
+    <div class="row">
+      <img data-img="37d7cfa3655d03a38027df2988b01d37" alt="Ground vehicles">
+      <div><h2>Ground vehicles</h2><p>Tanks, armored carriers, trucks and support vehicles, listed by role on the ground. Each parent vehicle opens with its variants beneath it.</p></div>
+    </div>
+    <div class="row">
+      <div><h2>Air vehicles</h2><p>Fixed-wing aircraft and helicopters, grouped by mission and use. Find the parent airframe and every variant built from it.</p></div>
+      <img data-img="f0c1dd968b83cee90f466ce0cce7bb94" alt="Air vehicles">
+    </div>
+    <div class="row">
+      <img data-img="cd4ee8502c81f831a134c880fa15f4ac" alt="Sea vehicles">
+      <div><h2>Sea vehicles</h2><p>Surface ships and submarines, arranged by use at sea. Each parent hull lists its variants and class changes in one place.</p></div>
+    </div>
+  </section>
+  <section>
+    <p class="eyebrow">Specialist niches</p>
+    <h2>Five roles, one archive</h2>
+    <p>Recovery, medical evacuation, reconnaissance, mine clearing and bridging, each with its own set of vehicles.</p>
+    <a class="btn" href="#niches">Explore the niches</a>
+  </section>
+</div>
+
+<div class="page" id="types">
+  <section class="hero" data-bg="8d8b01bb53fadb6a54eb5aab1c25315b">
+    <p class="eyebrow">Military Archive</p>
+    <h1>Vehicle Types</h1>
+  </section>
+  <section>
+    <h2>Vehicle Families</h2>
+    <p>Choose a type, then open a parent vehicle to see its variants.</p>
+    <div class="filters" id="filters"></div>
+    <div id="vehicles"></div>
+  </section>
+  <section class="band">
+    <p class="eyebrow">Reading Entries</p>
+    <h2>How each entry is set out</h2>
+    <p>Every parent vehicle is listed with its description, then its variants, so you can compare a family without leaving the page.</p>
+    <details><summary>What does a parent vehicle mean here?</summary><p>A parent vehicle is the base design from which variants were built. It is labeled as a parent vehicle, and its variants appear beneath the description on the same page.</p></details>
+    <details><summary>How do I see every variant of a vehicle?</summary><p>Press Show All Variants beneath a parent vehicle to reveal its full list of variants, including those built for recovery, transport or command roles.</p></details>
+    <details><summary>Are the vehicle descriptions final?</summary><p>The descriptions shown are placeholders written for the archive's layout. They are being replaced with full reference text for each vehicle.</p></details>
+  </section>
+  <section>
+    <p class="eyebrow">Next Step</p>
+    <h2>Looking for a specialist role?</h2>
+    <p>Explore the vehicles built for recovery, medical evacuation, reconnaissance, mine clearing and bridging.</p>
+    <a class="btn" href="#niches">Explore Niches</a>
+  </section>
+</div>
+
+<div class="page" id="niches">
+  <section class="hero" data-bg="37bd70ea24c4cf118e6c055759c73bda">
+    <p class="eyebrow">Military Archive</p>
+    <h1>Niches</h1>
+  </section>
+  <section>
+    <p>Military vehicles are built for a job, and many of them are built for a narrow one. This archive sorts the specialist uses together so you can see which vehicles were fitted for recovery, medical evacuation, reconnaissance, mine clearing and bridging. Each niche lists the types that served it and the variants that followed. Start with the use you need, then open the vehicle type from there.</p>
+    <p><a href="#types">Vehicle Types</a></p>
+    <div class="grid" id="nicheList"></div>
+  </section>
+  <section class="band">
+    <p class="eyebrow">Vehicle Types</p>
+    <h2>Find a vehicle by its use</h2>
+    <p>Browse ground, air and sea types, then open a parent vehicle to see its variants.</p>
+    <a class="btn" href="#types">Browse Vehicle Types</a>
+  </section>
+</div>
+</main>
+
+<footer><strong>Military Archive</strong><span>© 2027 Military Archive.</span></footer>
+
+<script>
+const ASSETS = "https://military-archive.tryforma.com/-/asset/01a2d037-8803-7160-b400-1616d2e7bb37/";
+
+const V = [
+["ground","Main Battle Tank","M1 Abrams","","M1IP|M1A1","M1A2|M1A2 SEPv3|M1150 Assault Breacher Vehicle|M104 Wolverine Heavy Assault Bridge","American third-generation main battle tank designed for modern armored ground warfare."],
+["ground","Armored Personnel Carrier","M113","3b8e150aec278119b2cee492c72e9137","M113A1|M113A2","M113A3|M577 Command Post Carrier|M106 Mortar Carrier|M901 Improved TOW Vehicle","The M113 is a fully tracked armored personnel carrier (APC) that was developed and produced by the FMC Corporation."],
+["ground","Infantry Fighting Vehicle","M2 Bradley","","M2A1|M2A2","M2A3|M2A4|M3 Cavalry Fighting Vehicle","Tracked infantry fighting vehicle built to transport troops while providing direct fire support."],
+["ground","Light Utility Vehicle","M998 HMMWV (Humvee)","","M997 Ambulance|M1025 Armament Carrier","M1097 Heavy Variant|M1114 Up-Armored|M1151 Enhanced Armament Carrier","Four-wheel drive tactical utility vehicle adaptable across transport, ambulance, and weapons roles."],
+["air","Transport Helicopter","CH-47A Chinook","01313092206912322da9c71b74f353eb","CH-47B|CH-47C","CH-47D|CH-47F|MH-47G","Tandem-rotor heavy-lift helicopter used for troop movement, artillery placement, and battlefield resupply."],
+["air","Fighter Aircraft","F-16A Fighting Falcon","","F-16B|F-16C","F-16D|F-16 Block 70/72","Single-engine multirole supersonic fighter aircraft designed for air superiority and precision strike."],
+["air","Transport Aircraft","C-130A Hercules","","C-130E|C-130H","C-130J Super Hercules|KC-130 Tanker|AC-130 Gunship","Four-engine turboprop military transport capable of operating from rough, unprepared airstrips."],
+["sea","Frigate","Oliver Hazard Perry class","","Adelaide class (Australia)|Santa María class (Spain)","Cheng Kung class (Taiwan)","Guided-missile frigate designed primarily for anti-aircraft and anti-submarine convoy escort."],
+["sea","Destroyer","Arleigh Burke class (Flight I)","","Flight II|Flight IIA","Flight III|Kongō class (Japan, derived design)","Aegis guided-missile destroyer built around multi-mission surface, air, and subsurface warfare."],
+["sea","Attack Submarine","Virginia class (Block I)","7016f47a32ea4e434947354854a2de62","Block II|Block III","Block IV|Block V","Nuclear-powered fast-attack submarine engineered for both open-ocean and littoral missions."]
+];
+
+const NICHES = [
+https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&display=swap
