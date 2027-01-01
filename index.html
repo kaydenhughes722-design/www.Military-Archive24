@@ -1,0 +1,71 @@
+["Recovery and engineering","6fe1fe475395d167a112856e031faad0","Armored recovery vehicles and combat engineer platforms built to tow, repair, and clear obstacles under fire."],
+["Medical evacuation","3b8e150aec278119b2cee492c72e9137","Dedicated ground ambulances and medevac airframes equipped to stabilize and transport casualties."],
+["Reconnaissance","01313092206912322da9c71b74f353eb","Scouting vehicles and surveillance platforms designed for forward observation and intelligence gathering."],
+["Mine clearing","8d8b01bb53fadb6a54eb5aab1c25315b","Specialized breaching vehicles fitted with plows, rollers, and explosive line charges."],
+["Bridging","37d7cfa3655d03a38027df2988b01d37","Armored vehicle-launched bridges capable of spanning gaps and rivers rapidly for advancing units."]
+];
+document.querySelectorAll('[data-bg]').forEach(el => {
+el.style.backgroundImage = linear-gradient(rgba(14,19,15,.55), rgba(14,19,15,.9)), url("${ASSETS + el.dataset.bg}");
+});
+document.querySelectorAll('[data-img]').forEach(img => {
+img.src = ASSETS + img.dataset.img;
+});
+function showPage() {
+const hash = (location.hash || '#home').replace('#', '');
+const active = document.getElementById(hash) ? hash : 'home';
+document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === active));
+document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + active));
+window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showPage);
+showPage();
+let currentFilter = 'all';
+const filterBox = document.getElementById('filters');
+const vehicleBox = document.getElementById('vehicles');
+function renderFilters() {
+const btns = [['all','All Vehicles'],['ground','Ground'],['air','Air'],['sea','Sea']];
+filterBox.innerHTML = 'Filter by domain' + btns.map(([k, label]) =>
+<button class="${currentFilter===k?'on':''}" onclick="setFilter('${k}')">${label}</button>
+).join('');
+}
+window.setFilter = function(f) {
+currentFilter = f;
+renderFilters();
+renderVehicles();
+};
+function renderVehicles() {
+const list = V.filter(v => currentFilter === 'all' || v[0] === currentFilter);
+vehicleBox.innerHTML = list.map(v => {
+const [group, type, name, photo, firstVars, moreVars, desc] = v;
+const v1 = firstVars ? firstVars.split('|').map(x => <li>${x}</li>).join('') : '';
+const v2 = moreVars ? moreVars.split('|').map(x => <li>${x}</li>).join('') : '';
+const imgHtml = photo
+? <img src="${ASSETS + photo}" alt="${name}" onerror="this.parentElement.innerHTML='[ ${name} ]'">
+: <span>[ ${name} — ${type} ]</span>;
+return `
+
+${group.toUpperCase()} · ${type}${name}
+
+${imgHtml}
+${desc || 'Parent vehicle entry in the Military Archive.'}
+Primary Variants:
+${v1}
+${v2 ? <details class="more"><summary>Show All Variants</summary><ul>${v2}</ul></details> : ''}
+
+
+
+`;
+}).join('');
+}
+renderFilters();
+renderVehicles();
+document.getElementById('nicheList').innerHTML = NICHES.map(([title, img, desc]) => `
+
+
+${title}
+${desc}
+View vehicles →
+
+`).join('');
+
+Tank","M1 Abrams","","M1IP|M1A1","M1A2|M1A2
